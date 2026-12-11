@@ -1,0 +1,68 @@
+{
+  "_comment": "mumu-adb-control 配置样例（实际通过环境变量生效，此文件供参考与脚本集成使用）；adb_binary 请按实际安装路径修改",
+
+  "adb": {
+    "address": "127.0.0.1:7555",
+    "env_var": "MUMU_ADB_ADDR",
+    "adb_binary": "<MUMU_INSTALL_DIR>/nx_main/adb.exe",
+    "alternative_ports": [7555, 16384],
+    "other_emulators": {
+      "雷电": 5555,
+      "夜神": 62001,
+      "BlueStacks": 5555
+    }
+  },
+
+  "target_app": {
+    "package": "cn.com.langeasy.LangEasyLexis",
+    "env_var": "BBDC_PKG",
+    "name": "不背单词"
+  },
+
+  "output": {
+    "directory": "./runs",
+    "env_var": "MUMU_ADB_OUT_DIR",
+    "files": {
+      "learning_log": "bbdc_v3_log.jsonl",
+      "answer_book": "bbdc_v3_answers.json",
+      "unknown_log": "bbdc_unknown_log.jsonl",
+      "screenshots": "v3_shots/",
+      "flow_stats": "flow_stats.json"
+    }
+  },
+
+  "timing": {
+    "tap_sleep_sec": 0.4,
+    "animation_settle_sec": 0.65,
+    "popup_dismiss_point": [2100, 300]
+  },
+
+  "color_criteria": {
+    "correct": {
+      "rgb_sample": [152, 198, 188],
+      "green_ratio_threshold": 20,
+      "label": "correct"
+    },
+    "wrong": {
+      "rgb_sample": [225, 157, 156],
+      "red_ratio_threshold": 20,
+      "label": "chosen"
+    },
+    "distractor": {
+      "rgb_sample": [225, 219, 221],
+      "label": "distractor"
+    }
+  },
+
+  "commands": {
+    "check_status": "python scripts/bbdc_v3.py status",
+    "run_steps": "python scripts/bbdc_v3.py run --n 30",
+    "full_groups": "python scripts/bbdc_v3.py full --maxgroups 11",
+    "view_answers": "python scripts/bbdc_v3.py answers",
+    "reset": "python scripts/bbdc_v3.py reset",
+    "review_explore": "python scripts/review_explore.py --n 200 --strategy know",
+    "review_interval": "python scripts/review_interval.py --plan 模糊,忘记了",
+    "analyze": "python scripts/analyze_flow.py",
+    "unit_test": "python -m unittest discover -s tests -v"
+  }
+}

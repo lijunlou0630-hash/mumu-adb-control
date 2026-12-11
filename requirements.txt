@@ -1,0 +1,8 @@
+# MuMu 模拟器 ADB 自动化依赖
+# Python 3.9+（实测 3.13）
+
+# 安卓 UI 自动化（连接 / dump_hierarchy / 坐标点击）
+uiautomator2>=2.16.0
+
+# 截图与颜色分析（判定页行背景采样）
+Pillow>=9.0.0
